@@ -1,0 +1,35 @@
+name: Build installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Sources/**', 'assets/**', '*.sh', 'Package.swift', '.github/workflows/release.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash make-installer.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIDLESS
+          path: build/LIDLESS.dmg
+      - name: Save as draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.1 >/dev/null 2>&1; then
+            echo "v0.1 already exists; installer is attached to this run."
+          else
+            gh release create v0.1 build/LIDLESS.dmg --draft --title "LIDLESS 0.1" --target "$GITHUB_SHA" --notes "First public release. Turn off your MacBook's built-in display while you work on an external screen.
+
+          - Shortcut: Control-Option-Command-L
+          - Optional automatic mode and emergency restore
+          - AirPlay screens: experimental
+          - Universal build for macOS 14+ (not yet tested on Intel)
+
+          The app is not notarized. Open it once, then go to System Settings > Privacy & Security and click Open Anyway."
+          fi
