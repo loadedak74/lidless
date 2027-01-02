@@ -4,6 +4,8 @@
 
 **Lid open. Screen off.** A small menu bar app that turns off your MacBook's built-in display while you work on an external screen. Your keyboard and trackpad keep working.
 
+[![Watch the LIDLESS showcase video](docs/showcase.jpg)](docs/showcase.mp4)
+
 ## Features
 - Removes the built-in display from your desktop (no black overlay, no dimming)
 - One shortcut: **⌃⌥⌘L** turns it off or on
